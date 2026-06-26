@@ -71,6 +71,29 @@
   .tag-gram { background: #e3f2fd; color: #1565c0; }
   .tag-team { background: #fce4ec; color: #c62828; }
 
+  /* TEAM SETUP PANEL */
+  .team-setup {
+    max-width: 960px; margin: 0 auto 32px; padding: 0 20px;
+  }
+  .team-setup-inner {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px;
+  }
+  .team-setup-inner h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; display:flex; align-items:center; gap:8px; }
+  .team-count-row { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
+  .team-count-row span { font-size:13px; color:var(--muted); font-weight:600; }
+  .team-name-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+  .team-name-input-wrap { display:flex; align-items:center; gap:6px; }
+  .team-name-input {
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; font-weight: 600; width: 140px;
+  }
+  .team-name-input:focus { outline:none; border-color:var(--accent); }
+  .team-remove-btn { background:#fee2e2; color:#c62828; border:none; border-radius:50%; width:24px; height:24px; cursor:pointer; font-size:14px; font-weight:700; line-height:1; }
+  .apply-btn { background: var(--accent); color:white; border:none; border-radius:8px; padding:10px 20px; font-size:14px; font-weight:700; cursor:pointer; }
+  .apply-btn:hover { opacity:.9; }
+  .apply-ok { color:var(--green); font-size:13px; font-weight:600; margin-left:10px; display:none; }
+
   /* SECTION */
   section { max-width: 820px; margin: 0 auto 48px; padding: 0 20px; scroll-margin-top: 80px; }
   .section-header {
@@ -312,6 +335,22 @@
       <p>Wer hat das falsche lateinische Wort?</p>
       <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-team">Gruppe</span></div>
     </a>
+  </div>
+</div>
+
+<!-- TEAM SETUP -->
+<div class="team-setup">
+  <div class="team-setup-inner">
+    <h3>🏷️ Teams benennen</h3>
+    <div class="team-count-row">
+      <span>Anzahl Teams:</span>
+      <button class="filter-btn" onclick="setTeamCount(2,this)">2 Teams</button>
+      <button class="filter-btn active" onclick="setTeamCount(3,this)">3 Teams</button>
+      <button class="filter-btn" onclick="setTeamCount(4,this)">4 Teams</button>
+    </div>
+    <div class="team-name-row" id="teamNameRow"></div>
+    <button class="apply-btn" onclick="applyTeams()">✓ Teams übernehmen</button>
+    <span class="apply-ok" id="applyOk">✅ Gespeichert!</span>
   </div>
 </div>
 
@@ -953,7 +992,7 @@ const TABU_CARDS = [
 // STATE
 // ═══════════════════════════════════════════════════════
 const state = {
-  teams: ["Team 1","Team 2"],
+  teams: ["Team 1","Team 2","Team 3"],
   scores: { panto:{}, maler:{}, out:{}, tabu:{} },
   timers: { panto:null, maler:null, out:null, tabu:null },
   timerSecs: { panto:60, maler:90, out:60, tabu:60 },
@@ -975,6 +1014,7 @@ const state = {
 // INIT
 // ═══════════════════════════════════════════════════════
 function init() {
+  renderTeamNameRow();
   initTeams();
   initQuizFilter();
   initLessonFilter('panto');
@@ -1001,12 +1041,58 @@ function shuffle(arr) {
 function rnd(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
 
 // ═══════════════════════════════════════════════════════
+// TEAM SETUP
+// ═══════════════════════════════════════════════════════
+function renderTeamNameRow() {
+  const row = document.getElementById('teamNameRow');
+  if (!row) return;
+  row.innerHTML = '';
+  state.teams.forEach((name, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'team-name-input-wrap';
+    wrap.innerHTML = `<input class="team-name-input" value="${name}" placeholder="Team ${i+1}" id="teamInput-${i}">
+      ${state.teams.length > 2 ? `<button class="team-remove-btn" onclick="removeTeam(${i})">✕</button>` : ''}`;
+    row.appendChild(wrap);
+  });
+}
+
+function setTeamCount(n, btn) {
+  document.querySelectorAll('.team-count-row .filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  while (state.teams.length < n) state.teams.push('Team ' + (state.teams.length + 1));
+  while (state.teams.length > n) state.teams.pop();
+  renderTeamNameRow();
+}
+
+function removeTeam(i) {
+  if (state.teams.length <= 2) return;
+  state.teams.splice(i, 1);
+  renderTeamNameRow();
+  // sync count buttons
+  document.querySelectorAll('.team-count-row .filter-btn').forEach(b => b.classList.remove('active'));
+}
+
+function applyTeams() {
+  // Read current input values
+  state.teams = state.teams.map((_, i) => {
+    const inp = document.getElementById('teamInput-' + i);
+    return inp ? (inp.value.trim() || 'Team ' + (i+1)) : 'Team ' + (i+1);
+  });
+  initTeams();
+  renderTeamNameRow();
+  const ok = document.getElementById('applyOk');
+  ok.style.display = 'inline';
+  setTimeout(() => ok.style.display = 'none', 2000);
+}
+
+// ═══════════════════════════════════════════════════════
 // TEAMS
 // ═══════════════════════════════════════════════════════
 function initTeams() {
   ['panto','maler','out','tabu'].forEach(g => {
+    const oldScores = state.scores[g] || {};
     state.scores[g] = {};
-    state.teams.forEach(t => state.scores[g][t] = 0);
+    state.teams.forEach(t => state.scores[g][t] = oldScores[t] || 0);
     renderTeams(g);
   });
   state.impScores = {};
