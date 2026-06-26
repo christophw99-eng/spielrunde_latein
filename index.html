@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spielerunde · Latein · L. 1–7</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --border: #e8e4df;
+    --text: #2d2d2d;
+    --muted: #777;
+    --accent: #c0392b;
+    --accent2: #8e44ad;
+    --gold: #d4a017;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --orange: #e67e22;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #7b1f1f 0%, #c0392b 50%, #a93226 100%);
+    color: white; text-align: center; padding: 32px 20px 24px;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: 'SPQR'; position: absolute; font-size: 120px; font-weight: 900;
+    opacity: 0.06; top: -10px; left: 50%; transform: translateX(-50%);
+    letter-spacing: 20px;
+  }
+  header h1 { font-size: clamp(22px, 4vw, 36px); font-weight: 800; letter-spacing: 1px; }
+  header p { margin-top: 6px; opacity: 0.85; font-size: 15px; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 3px 12px; font-size: 13px; margin-top: 8px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface); border-bottom: 2px solid var(--border);
+    padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; box-shadow: var(--shadow);
+  }
+  nav a {
+    text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 20px; border: 1.5px solid var(--border);
+    transition: all .2s; white-space: nowrap;
+  }
+  nav a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* OVERVIEW GRID */
+  .overview { padding: 32px 20px; max-width: 960px; margin: 0 auto; }
+  .overview h2 { text-align: center; font-size: 22px; margin-bottom: 24px; color: var(--muted); font-weight: 600; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 20px 16px; text-align: center; cursor: pointer;
+    transition: transform .2s, box-shadow .2s; text-decoration: none; color: var(--text);
+    display: block;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .card .icon { font-size: 36px; margin-bottom: 10px; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; }
+  .card p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin: 2px; }
+  .tag-vok { background: #e8f5e9; color: #2e7d32; }
+  .tag-gram { background: #e3f2fd; color: #1565c0; }
+  .tag-team { background: #fce4ec; color: #c62828; }
+
+  /* SECTION */
+  section { max-width: 820px; margin: 0 auto 48px; padding: 0 20px; scroll-margin-top: 80px; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    background: linear-gradient(135deg, #7b1f1f, var(--accent));
+    color: white; border-radius: var(--radius) var(--radius) 0 0;
+    padding: 20px 24px;
+  }
+  .section-header .big-icon { font-size: 40px; }
+  .section-header h2 { font-size: 22px; font-weight: 800; }
+  .section-header p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+  .section-body {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-top: none; border-radius: 0 0 var(--radius) var(--radius);
+    padding: 24px;
+  }
+
+  /* CONTROLS */
+  .rules { background: #fef9f0; border-left: 4px solid var(--gold); padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
+  .rules ul { margin-left: 18px; margin-top: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer;
+    font-size: 14px; font-weight: 700; transition: opacity .2s, transform .1s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-blue { background: var(--blue); color: white; }
+  .btn-ghost { background: var(--border); color: var(--text); }
+  .btn:hover { opacity: 0.9; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* SCORE */
+  .score-area { background: #f8f8f8; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+  .score-area h4 { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+  .teams { display: flex; flex-wrap: wrap; gap: 10px; }
+  .team-box { background: white; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 16px; min-width: 120px; text-align: center; flex: 1; }
+  .team-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .team-score { font-size: 28px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+  .score-btns { display: flex; gap: 6px; justify-content: center; }
+  .score-btn { width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer; font-size: 16px; font-weight: 700; line-height: 1; }
+  .score-btn.minus { background: #fee2e2; color: #c62828; }
+  .score-btn.plus { background: #e8f5e9; color: #2e7d32; }
+
+  /* TIMER */
+  .timer-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .timer-display { font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 80px; }
+  .timer-display.running { color: var(--accent); }
+  .timer-display.danger { color: #c0392b; animation: blink .5s step-end infinite; }
+  @keyframes blink { 50% { opacity: .4; } }
+  .timer-presets { display: flex; gap: 6px; }
+  .timer-preset { padding: 5px 10px; border-radius: 6px; border: 1.5px solid var(--border); cursor: pointer; font-size: 12px; font-weight: 600; background: white; }
+  .timer-preset.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* GENERATOR / CARD */
+  .card-display {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white; border-radius: var(--radius); padding: 32px 24px;
+    text-align: center; margin: 16px 0; min-height: 120px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  }
+  .card-latin { font-size: 36px; font-weight: 900; letter-spacing: 1px; }
+  .card-de { font-size: 18px; opacity: 0.7; font-style: italic; }
+  .card-lesson { font-size: 12px; opacity: 0.5; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filter-btn { padding: 4px 10px; border-radius: 6px; border: 1.5px solid var(--border); cursor: pointer; font-size: 12px; font-weight: 600; background: white; }
+  .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* QUIZ */
+  .quiz-question { font-size: 28px; font-weight: 900; text-align: center; margin: 20px 0; color: var(--accent); }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-opt {
+    padding: 14px 12px; border-radius: 10px; border: 2px solid var(--border);
+    cursor: pointer; font-size: 15px; font-weight: 600; text-align: center;
+    background: white; transition: all .2s;
+  }
+  .quiz-opt:hover { border-color: var(--blue); background: #e3f2fd; }
+  .quiz-opt.correct { background: #e8f5e9; border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--accent); color: var(--accent); }
+  .quiz-feedback { text-align: center; font-size: 18px; font-weight: 700; min-height: 30px; margin: 10px 0; }
+  .quiz-feedback.ok { color: var(--green); }
+  .quiz-feedback.bad { color: var(--accent); }
+  .quiz-stats { display: flex; gap: 20px; justify-content: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .quiz-dir-toggle { display: flex; gap: 6px; margin-bottom: 12px; }
+
+  /* TABU */
+  .tabu-card {
+    background: var(--accent); color: white; border-radius: var(--radius);
+    padding: 28px 24px; text-align: center; margin: 16px 0;
+  }
+  .tabu-main { font-size: 32px; font-weight: 900; margin-bottom: 16px; }
+  .tabu-label { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .tabu-words { display: flex; flex-direction: column; gap: 6px; }
+  .tabu-word {
+    background: rgba(0,0,0,0.25); border-radius: 6px; padding: 6px 12px;
+    font-size: 15px; font-weight: 600;
+  }
+
+  /* OUTBURST */
+  .outburst-header { font-size: 26px; font-weight: 900; text-align: center; margin: 16px 0; }
+  .outburst-category { font-size: 14px; text-align: center; color: var(--muted); margin-bottom: 16px; }
+  .outburst-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ob-answer {
+    padding: 10px 14px; border-radius: 8px; border: 2px solid var(--border);
+    font-size: 14px; font-weight: 600; cursor: pointer; background: white;
+    transition: all .2s; position: relative;
+  }
+  .ob-answer.found { background: #e8f5e9; border-color: var(--green); color: var(--green); }
+  .ob-answer.hidden .ob-text { visibility: hidden; }
+  .ob-count { text-align: center; font-size: 20px; font-weight: 900; color: var(--accent); margin: 10px 0; }
+
+  /* CODENAMES */
+  .codenames-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 16px 0; }
+  .cn-cell {
+    aspect-ratio: 1.6; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; cursor: pointer; border: 2px solid transparent;
+    text-align: center; padding: 4px; line-height: 1.2; transition: all .2s;
+    background: #f0ede8; color: var(--text); text-transform: uppercase;
+  }
+  .cn-cell.revealed { opacity: 0.4; }
+  .cn-cell.red { background: #c0392b; color: white; }
+  .cn-cell.blue { background: #2980b9; color: white; }
+  .cn-cell.neutral { background: #d4b896; color: white; }
+  .cn-cell.black { background: #1a1a1a; color: white; }
+  .cn-cell:not(.red):not(.blue):not(.neutral):not(.black):hover { border-color: var(--accent); }
+  .cn-legend { display: flex; gap: 12px; justify-content: center; font-size: 12px; margin: 8px 0; }
+  .cn-legend span { display: flex; align-items: center; gap: 4px; }
+  .cn-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .cn-scores { display: flex; gap: 20px; justify-content: center; font-size: 16px; font-weight: 700; margin: 10px 0; }
+  .cn-score-red { color: #c0392b; }
+  .cn-score-blue { color: #2980b9; }
+
+  /* IMPOSTOR */
+  .imp-setup { margin-bottom: 20px; }
+  .imp-players { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .imp-player-row { display: flex; gap: 8px; align-items: center; }
+  .imp-input { border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 14px; flex: 1; }
+  .imp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+  .imp-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white; border-radius: 10px; padding: 20px 12px; text-align: center;
+    cursor: pointer; font-size: 13px; min-height: 90px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .imp-card .imp-name { font-weight: 700; font-size: 15px; }
+  .imp-card .imp-tap { font-size: 11px; opacity: 0.5; }
+  .imp-card.revealed { background: linear-gradient(135deg, #1a3a1a, #1e5c1e); }
+  .imp-card.imp-revealed { background: linear-gradient(135deg, #3a1a1a, #5c1e1e); }
+  .imp-word { font-size: 20px; font-weight: 900; }
+  .imp-sublabel { font-size: 10px; opacity: 0.6; }
+
+  /* MONTAGSMALER */
+  #drawCanvas { border: 2px solid var(--border); border-radius: 10px; width: 100%; touch-action: none; cursor: crosshair; }
+  .draw-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+  .color-btn { width: 28px; height: 28px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+  .color-btn.active { border-color: #333; }
+  .size-slider { width: 100px; }
+
+  /* MISC */
+  .divider { border: none; border-top: 1.5px solid var(--border); margin: 20px 0; }
+  .active-team-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .active-team-value { font-weight: 700; font-size: 16px; color: var(--accent); }
+  .result-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); padding: 8px 0; user-select: none; }
+  details > div { margin-top: 8px; }
+
+  footer { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 500px) {
+    .quiz-options { grid-template-columns: 1fr; }
+    .outburst-answers { grid-template-columns: 1fr; }
+    .codenames-grid { gap: 3px; }
+    .cn-cell { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✦ Spielerunde · Latein · Jg. 6 ✦</h1>
+  <p>Spiele & Aktivitäten mit dem Vokabular aus</p>
+  <span class="badge">Pontes · Lektion 1–7</span>
+</header>
+
+<nav>
+  <a href="#quiz">🧠 Vokabelquiz</a>
+  <a href="#pantomime">🎭 Pantomime</a>
+  <a href="#montagsmaler">🎨 Montagsmaler</a>
+  <a href="#outburst">💥 Outburst</a>
+  <a href="#tabu">🚫 Tabu</a>
+  <a href="#codenames">🕵️ Codenames</a>
+  <a href="#impostor">👤 Impostor</a>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="overview">
+  <h2>🎲 Spielübersicht · Klicke auf eine Karte zum Starten</h2>
+  <div class="card-grid">
+    <a href="#quiz" class="card">
+      <div class="icon">🧠</div>
+      <h3>Vokabelquiz</h3>
+      <p>Latein → Deutsch oder Deutsch → Latein</p>
+      <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-gram">Einzel</span></div>
+    </a>
+    <a href="#pantomime" class="card">
+      <div class="icon">🎭</div>
+      <h3>Pantomime</h3>
+      <p>Lateinischen Begriff stumm darstellen</p>
+      <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-team">Teams</span></div>
+    </a>
+    <a href="#montagsmaler" class="card">
+      <div class="icon">🎨</div>
+      <h3>Montagsmaler</h3>
+      <p>Begriff zeichnen – Klasse rät</p>
+      <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-team">Teams</span></div>
+    </a>
+    <a href="#outburst" class="card">
+      <div class="icon">💥</div>
+      <h3>Outburst</h3>
+      <p>So viele Lateinwörter einer Kategorie nennen wie möglich</p>
+      <div><span class="tag tag-gram">Grammatik</span><span class="tag tag-team">Teams</span></div>
+    </a>
+    <a href="#tabu" class="card">
+      <div class="icon">🚫</div>
+      <h3>Tabu</h3>
+      <p>Lateinwort erklären – ohne die Tabuwörter!</p>
+      <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-team">Teams</span></div>
+    </a>
+    <a href="#codenames" class="card">
+      <div class="icon">🕵️</div>
+      <h3>Codenames</h3>
+      <p>Lateinische Geheimwörter erraten</p>
+      <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-team">Teams</span></div>
+    </a>
+    <a href="#impostor" class="card">
+      <div class="icon">👤</div>
+      <h3>Impostor</h3>
+      <p>Wer hat das falsche lateinische Wort?</p>
+      <div><span class="tag tag-vok">Vokabeln</span><span class="tag tag-team">Gruppe</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz">
+  <div class="section-header">
+    <div class="big-icon">🧠</div>
+    <div>
+      <h2>Vokabelquiz</h2>
+      <p>Latein ↔ Deutsch · Wähle die richtige Übersetzung!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> Ein Begriff erscheint – wähle die korrekte Übersetzung aus vier Möglichkeiten. Punkte werden automatisch gezählt.
+    </div>
+
+    <div class="filter-row" id="quizLessonFilter">
+      <span style="font-size:13px;font-weight:600;color:var(--muted);align-self:center;">Lektionen:</span>
+    </div>
+    <div class="quiz-dir-toggle">
+      <button class="filter-btn active" id="dirLat" onclick="setDir('lat')">🏛️ Latein → Deutsch</button>
+      <button class="filter-btn" id="dirDe" onclick="setDir('de')">🇩🇪 Deutsch → Latein</button>
+    </div>
+
+    <div class="quiz-stats">
+      <span>✅ Richtig: <strong id="qCorrect">0</strong></span>
+      <span>❌ Falsch: <strong id="qWrong">0</strong></span>
+      <span>📊 Gesamt: <strong id="qTotal">0</strong></span>
+    </div>
+
+    <div class="quiz-question" id="quizQ">–</div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="nextQuiz()">▶ Nächste Frage</button>
+      <button class="btn btn-ghost" onclick="resetQuiz()">↺ Zurücksetzen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PANTOMIME ===== -->
+<section id="pantomime">
+  <div class="section-header">
+    <div class="big-icon">🎭</div>
+    <div>
+      <h2>Pantomime</h2>
+      <p>Lateinischen Begriff stumm darstellen – kein Sprechen!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> Eine Person zieht einen Begriff und stellt ihn stumm dar. Das Team rät.
+      <ul>
+        <li>Nur Verben und konkrete Nomen eignen sich (Auswahl automatisch)</li>
+        <li>Kein Sprechen, kein Buchstabieren</li>
+        <li>Richtig geraten = 1 Punkt</li>
+      </ul>
+    </div>
+
+    <details open>
+      <summary>📊 Punktestand</summary>
+      <div>
+        <div class="score-area">
+          <div class="teams" id="pantoTeams"></div>
+          <div class="btn-row"><button class="btn btn-ghost" onclick="resetScores('panto')">Punkte zurücksetzen</button></div>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>⏱️ Timer</summary>
+      <div>
+        <div class="timer-area">
+          <div class="timer-display" id="pantoTimer">1:00</div>
+          <div class="timer-presets">
+            <button class="timer-preset active" onclick="setTimer('panto',60,this)">60 s</button>
+            <button class="timer-preset" onclick="setTimer('panto',90,this)">90 s</button>
+            <button class="timer-preset" onclick="setTimer('panto',120,this)">2 min</button>
+          </div>
+          <button class="btn btn-primary" id="pantoTimerBtn" onclick="toggleTimer('panto')">▶ Start</button>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>🎲 Begriffsgenerator</summary>
+      <div>
+        <div class="filter-row" id="pantoFilter"></div>
+        <p class="active-team-label">Aktives Team: <span class="active-team-value" id="pantoActiveTeam">–</span></p>
+        <div class="card-display" id="pantoCard">
+          <div class="card-latin">🎭</div>
+          <div class="card-de">Drücke "Begriff ziehen"</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="drawCard('panto', true)">🎲 Begriff ziehen</button>
+          <button class="btn btn-green" onclick="scorePoint('panto',1)">✓ Richtig erkannt</button>
+          <button class="btn btn-ghost" onclick="scorePoint('panto',0)">✗ Nicht gewusst</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== MONTAGSMALER ===== -->
+<section id="montagsmaler">
+  <div class="section-header">
+    <div class="big-icon">🎨</div>
+    <div>
+      <h2>Montagsmaler</h2>
+      <p>Begriff zeichnen – keine Buchstaben erlaubt!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> Eine Person bekommt einen Begriff und zeichnet ihn. Wer zuerst richtig rät, bekommt den Punkt.
+      <ul>
+        <li>Keine Buchstaben, Zahlen oder Symbole</li>
+        <li>Nur konkrete, zeichenbare Begriffe werden gezeigt</li>
+      </ul>
+    </div>
+
+    <details open>
+      <summary>📊 Punktestand</summary>
+      <div>
+        <div class="score-area">
+          <div class="teams" id="malerTeams"></div>
+          <div class="btn-row"><button class="btn btn-ghost" onclick="resetScores('maler')">Punkte zurücksetzen</button></div>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>⏱️ Timer</summary>
+      <div>
+        <div class="timer-area">
+          <div class="timer-display" id="malerTimer">1:30</div>
+          <div class="timer-presets">
+            <button class="timer-preset" onclick="setTimer('maler',60,this)">60 s</button>
+            <button class="timer-preset active" onclick="setTimer('maler',90,this)">90 s</button>
+            <button class="timer-preset" onclick="setTimer('maler',120,this)">2 min</button>
+          </div>
+          <button class="btn btn-primary" id="malerTimerBtn" onclick="toggleTimer('maler')">▶ Start</button>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>🎲 Begriffsgenerator</summary>
+      <div>
+        <div class="filter-row" id="malerFilter"></div>
+        <p class="active-team-label">Aktives Team: <span class="active-team-value" id="malerActiveTeam">–</span></p>
+        <div class="card-display" id="malerCard">
+          <div class="card-latin">🎨</div>
+          <div class="card-de">Drücke "Begriff ziehen"</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="drawCard('maler', true)">🎲 Begriff ziehen</button>
+          <button class="btn btn-green" onclick="scorePoint('maler',1)">✓ Richtig erkannt</button>
+          <button class="btn btn-ghost" onclick="scorePoint('maler',0)">✗ Nicht erkannt</button>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details>
+      <summary>✏️ Digitales Zeichenbrett (Beamer-Modus)</summary>
+      <div>
+        <div class="draw-tools">
+          <button class="btn btn-ghost" id="drawPen" onclick="setDrawTool('pen')">✏️ Stift</button>
+          <button class="btn btn-ghost" id="drawEraser" onclick="setDrawTool('eraser')">🧹 Radierer</button>
+          <button class="btn btn-ghost" onclick="clearCanvas()">🗑️ Löschen</button>
+          <div style="display:flex;gap:4px;align-items:center">
+            <span style="font-size:12px">Größe:</span>
+            <input class="size-slider" type="range" id="drawSize" min="2" max="30" value="4">
+          </div>
+          <div style="display:flex;gap:4px;">
+            <div class="color-btn active" style="background:#1a1a1a" onclick="setDrawColor('#1a1a1a',this)"></div>
+            <div class="color-btn" style="background:#c0392b" onclick="setDrawColor('#c0392b',this)"></div>
+            <div class="color-btn" style="background:#2980b9" onclick="setDrawColor('#2980b9',this)"></div>
+            <div class="color-btn" style="background:#27ae60" onclick="setDrawColor('#27ae60',this)"></div>
+            <div class="color-btn" style="background:#e67e22" onclick="setDrawColor('#e67e22',this)"></div>
+          </div>
+        </div>
+        <canvas id="drawCanvas" height="350"></canvas>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== OUTBURST ===== -->
+<section id="outburst">
+  <div class="section-header">
+    <div class="big-icon">💥</div>
+    <div>
+      <h2>Outburst</h2>
+      <p>Zu einer Kategorie so viele Begriffe wie möglich nennen!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> Eine Kategorie erscheint (z. B. „Verben der Bewegung"). In 60 Sekunden möglichst viele der 8 Antworten nennen. 1 Punkt pro Treffer.
+      <ul>
+        <li>Nur ein Team spielt gleichzeitig</li>
+        <li>Antworten auf Lateinisch oder Deutsch (nach Absprache)</li>
+      </ul>
+    </div>
+
+    <details open>
+      <summary>📊 Punktestand</summary>
+      <div>
+        <div class="score-area">
+          <div class="teams" id="outTeams"></div>
+          <div class="btn-row"><button class="btn btn-ghost" onclick="resetScores('out')">Zurücksetzen</button></div>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>⏱️ Timer</summary>
+      <div>
+        <div class="timer-area">
+          <div class="timer-display" id="outTimer">1:00</div>
+          <div class="timer-presets">
+            <button class="timer-preset active" onclick="setTimer('out',60,this)">60 s</button>
+            <button class="timer-preset" onclick="setTimer('out',90,this)">90 s</button>
+          </div>
+          <button class="btn btn-primary" id="outTimerBtn" onclick="toggleTimer('out')">▶ Start</button>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>💥 Kategorie-Generator</summary>
+      <div>
+        <p class="active-team-label">Aktives Team: <span class="active-team-value" id="outActiveTeam">–</span></p>
+        <div class="ob-count" id="obCount">0 / 8 Treffer</div>
+        <div class="outburst-header" id="obCategory">–</div>
+        <div class="outburst-answers" id="obAnswers"></div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="newOutburst()">💥 Neue Kategorie</button>
+          <button class="btn btn-green" onclick="scorePoint('out', getObHits())">✓ Treffer übernehmen</button>
+          <button class="btn btn-ghost" onclick="resetObAnswers()">Treffer zurücksetzen</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== TABU ===== -->
+<section id="tabu">
+  <div class="section-header">
+    <div class="big-icon">🚫</div>
+    <div>
+      <h2>Tabu</h2>
+      <p>Lateinwort erklären – ohne die verbotenen Wörter!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> Erkläre das lateinische Wort auf Deutsch – ohne die fünf Tabuwörter zu benutzen!
+      <ul>
+        <li>Buchstabieren oder Andeuten ist verboten</li>
+        <li>Eine Person aus dem anderen Team überwacht</li>
+        <li>1 Punkt pro richtig eratenes Wort</li>
+      </ul>
+    </div>
+
+    <details open>
+      <summary>📊 Punktestand</summary>
+      <div>
+        <div class="score-area">
+          <div class="teams" id="tabuTeams"></div>
+          <div class="btn-row"><button class="btn btn-ghost" onclick="resetScores('tabu')">Zurücksetzen</button></div>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>⏱️ Timer</summary>
+      <div>
+        <div class="timer-area">
+          <div class="timer-display" id="tabuTimer">1:00</div>
+          <div class="timer-presets">
+            <button class="timer-preset active" onclick="setTimer('tabu',60,this)">60 s</button>
+            <button class="timer-preset" onclick="setTimer('tabu',90,this)">90 s</button>
+            <button class="timer-preset" onclick="setTimer('tabu',120,this)">2 min</button>
+          </div>
+          <button class="btn btn-primary" id="tabuTimerBtn" onclick="toggleTimer('tabu')">▶ Start</button>
+        </div>
+      </div>
+    </details>
+    <hr class="divider">
+    <details open>
+      <summary>🚫 Karten-Generator</summary>
+      <div>
+        <p class="active-team-label">Aktives Team: <span class="active-team-value" id="tabuActiveTeam">–</span></p>
+        <div id="tabuCardArea">
+          <div class="tabu-card">
+            <div class="tabu-label">ERKLÄRE</div>
+            <div class="tabu-main" id="tabuMain">–</div>
+            <hr style="border-color:rgba(255,255,255,0.3);margin:12px 0">
+            <div class="tabu-label">OHNE DIESE WÖRTER</div>
+            <div class="tabu-words" id="tabuWords">
+              <div class="tabu-word" style="opacity:.4">Neue Karte ziehen →</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="newTabu()">🚫 Neue Karte</button>
+          <button class="btn btn-green" onclick="scorePoint('tabu',1)">✓ Richtig</button>
+          <button class="btn btn-ghost" onclick="scorePoint('tabu',0)">✗ Nicht gewusst / Tabu</button>
+          <button class="btn btn-ghost" onclick="newTabu()">↷ Überspringen</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== CODENAMES ===== -->
+<section id="codenames">
+  <div class="section-header">
+    <div class="big-icon">🕵️</div>
+    <div>
+      <h2>Codenames</h2>
+      <p>Lateinische Geheimwörter mit einem Hinweis erraten!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> 25 lateinische Wörter auf dem Feld. Rot und Blau haben je 8 Wörter, 1 schwarzes = sofort verloren.
+      <ul>
+        <li>Hinweisgeber nennt <strong>1 Wort + Zahl</strong> (z.B. „Familie, 2")</li>
+        <li>Team deckt Karten auf – stopp bei Fehler</li>
+        <li>Wer zuerst alle Wörter findet, gewinnt</li>
+      </ul>
+    </div>
+
+    <div class="cn-scores">
+      <span class="cn-score-red">🔴 Rot: <span id="cnRedLeft">0</span> / <span id="cnRedTotal">0</span></span>
+      <span class="cn-score-blue">🔵 Blau: <span id="cnBlueLeft">0</span> / <span id="cnBlueTotal">0</span></span>
+    </div>
+    <div class="codenames-grid" id="cnGrid"></div>
+    <div class="cn-legend">
+      <span><span class="cn-dot" style="background:#c0392b"></span> Rot-Agent</span>
+      <span><span class="cn-dot" style="background:#2980b9"></span> Blau-Agent</span>
+      <span><span class="cn-dot" style="background:#d4b896"></span> Passant</span>
+      <span><span class="cn-dot" style="background:#1a1a1a"></span> Attentat</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="newCodenames()">🔀 Neues Spiel</button>
+      <button class="btn btn-ghost" id="cnRevealBtn" onclick="toggleCnReveal()">👁️ Rollen anzeigen (Spielleiter)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IMPOSTOR ===== -->
+<section id="impostor">
+  <div class="section-header">
+    <div class="big-icon">👤</div>
+    <div>
+      <h2>Impostor</h2>
+      <p>Alle bekommen dasselbe Wort – außer dem Impostor!</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="rules">
+      <strong>Spielprinzip:</strong> Alle bekommen ein lateinisches Wort auf die Karte – der Impostor bekommt das <em>deutsche Wort</em> dazu (oder ein ähnliches). Jeder beschreibt sein Wort mit einem Satz. Dann wird abgestimmt.
+      <ul>
+        <li>Der Impostor versucht unauffällig zu bleiben</li>
+        <li>Richtig entlarvt: 0 Punkte für Impostor / Gruppe gewinnt</li>
+        <li>Entkommen: 2 Punkte für den Impostor</li>
+      </ul>
+    </div>
+
+    <div class="imp-setup">
+      <strong style="font-size:14px;">Spielernamen (min. 3):</strong>
+      <div class="imp-players" id="impPlayers">
+        <div class="imp-player-row">
+          <input class="imp-input" placeholder="Spieler 1" value="Spieler 1">
+          <button class="btn btn-ghost" style="padding:6px 10px" onclick="removeImpPlayer(this)">✕</button>
+        </div>
+        <div class="imp-player-row">
+          <input class="imp-input" placeholder="Spieler 2" value="Spieler 2">
+          <button class="btn btn-ghost" style="padding:6px 10px" onclick="removeImpPlayer(this)">✕</button>
+        </div>
+        <div class="imp-player-row">
+          <input class="imp-input" placeholder="Spieler 3" value="Spieler 3">
+          <button class="btn btn-ghost" style="padding:6px 10px" onclick="removeImpPlayer(this)">✕</button>
+        </div>
+      </div>
+      <button class="btn btn-ghost" onclick="addImpPlayer()" style="margin-top:6px;">+ Spieler hinzufügen</button>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+      <label style="font-size:13px;font-weight:600;">Impostor-Wort:</label>
+      <select id="impMode" style="border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;">
+        <option value="de">Deutsches Wort (leichter)</option>
+        <option value="none">Kein Wort (schwerer)</option>
+      </select>
+      <label style="font-size:13px;font-weight:600;">Lektion:</label>
+      <select id="impLesson" style="border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;">
+        <option value="all">Alle (L. 1–7)</option>
+        <option value="1">L. 1</option>
+        <option value="2">L. 2</option>
+        <option value="3">L. 3</option>
+        <option value="4">L. 4</option>
+        <option value="5">L. 5</option>
+        <option value="6">L. 6</option>
+        <option value="7">L. 7</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" onclick="startImpostor()">🎴 Karten ausgeben</button>
+    <div class="imp-cards" id="impCards" style="margin-top:16px;"></div>
+    <div id="impRevealArea" style="display:none;margin-top:12px;padding:12px;background:#fef9f0;border-radius:10px;font-size:14px;"></div>
+    <div id="impScoreArea" style="display:none;margin-top:12px;">
+      <strong>Punktestand:</strong>
+      <div class="teams" id="impScores" style="margin-top:8px;"></div>
+      <div class="btn-row"><button class="btn btn-ghost" onclick="resetImpScores()">Zurücksetzen</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>✦ Spielerunde · Latein Jg. 6 · Pontes L. 1–7 · Viel Spaß! ✦</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// VOCABULARY DATA – Pontes L. 1–7
+// ═══════════════════════════════════════════════════════
+const VOCAB = [
+  // L. 1 – Willkommen im alten Rom!
+  { lat:"salve", de:"sei gegrüßt", lesson:1, drawable:false },
+  { lat:"salvete", de:"seid gegrüßt", lesson:1, drawable:false },
+  { lat:"pater", de:"der Vater", lesson:1, drawable:true },
+  { lat:"mater", de:"die Mutter", lesson:1, drawable:true },
+  { lat:"filius", de:"der Sohn", lesson:1, drawable:true },
+  { lat:"filia", de:"die Tochter", lesson:1, drawable:true },
+  { lat:"servus", de:"der Sklave", lesson:1, drawable:true },
+  { lat:"ancilla", de:"die Sklavin", lesson:1, drawable:true },
+  { lat:"vir", de:"der Mann", lesson:1, drawable:true },
+  { lat:"est", de:"er/sie/es ist", lesson:1, drawable:false },
+  { lat:"hic", de:"hier", lesson:1, drawable:false },
+  { lat:"dominus", de:"der Herr, der Hausherr", lesson:1, drawable:true },
+  { lat:"domina", de:"die Herrin, die Hausherrin", lesson:1, drawable:true },
+  { lat:"domus", de:"das Haus", lesson:1, drawable:true },
+
+  // L. 2 – Wohnen im alten Rom
+  { lat:"nam", de:"denn", lesson:2, drawable:false },
+  { lat:"hodie", de:"heute", lesson:2, drawable:false },
+  { lat:"familia", de:"die Familie, die Hausgemeinschaft", lesson:2, drawable:true },
+  { lat:"expectat", de:"er/sie erwartet", lesson:2, drawable:false },
+  { lat:"subito", de:"plötzlich", lesson:2, drawable:false },
+  { lat:"clamor", de:"der Lärm, das Geschrei", lesson:2, drawable:true },
+  { lat:"audit", de:"er/sie hört", lesson:2, drawable:false },
+  { lat:"rogat", de:"er/sie fragt", lesson:2, drawable:false },
+  { lat:"quid", de:"was?", lesson:2, drawable:false },
+  { lat:"quaerit", de:"er/sie sucht", lesson:2, drawable:false },
+  { lat:"non", de:"nicht", lesson:2, drawable:false },
+  { lat:"videt", de:"er/sie sieht", lesson:2, drawable:false },
+  { lat:"sed", de:"aber, sondern", lesson:2, drawable:false },
+  { lat:"ubi", de:"wo?", lesson:2, drawable:false },
+  { lat:"ecce", de:"sieh(e) da!", lesson:2, drawable:false },
+  { lat:"intrat", de:"er/sie betritt", lesson:2, drawable:false },
+  { lat:"tum", de:"dann, darauf", lesson:2, drawable:false },
+  { lat:"ibi", de:"dort", lesson:2, drawable:false },
+  { lat:"nunc", de:"nun, jetzt", lesson:2, drawable:false },
+  { lat:"etiam", de:"auch", lesson:2, drawable:false },
+  { lat:"ridet", de:"er/sie lacht", lesson:2, drawable:false },
+  { lat:"tenet", de:"er/sie hält", lesson:2, drawable:false },
+
+  // L. 3 – Auf dem Land
+  { lat:"equus", de:"das Pferd", lesson:3, drawable:true },
+  { lat:"canis", de:"der Hund", lesson:3, drawable:true },
+  { lat:"bos", de:"der Ochse, das Rind", lesson:3, drawable:true },
+  { lat:"villa", de:"das Landhaus, das Landgut", lesson:3, drawable:true },
+  { lat:"uxor", de:"die Ehefrau", lesson:3, drawable:true },
+  { lat:"cena", de:"die Mahlzeit, das Essen", lesson:3, drawable:true },
+  { lat:"ego", de:"ich", lesson:3, drawable:false },
+  { lat:"tu", de:"du", lesson:3, drawable:false },
+  { lat:"nos", de:"wir", lesson:3, drawable:false },
+  { lat:"vos", de:"ihr", lesson:3, drawable:false },
+  { lat:"delectare", de:"erfreuen", lesson:3, drawable:false },
+  { lat:"alere", de:"nähren, ernähren", lesson:3, drawable:false },
+  { lat:"salutare", de:"grüßen", lesson:3, drawable:false },
+  { lat:"parare", de:"vorbereiten, zubereiten", lesson:3, drawable:false },
+  { lat:"adiuvare", de:"unterstützen, helfen", lesson:3, drawable:false },
+  { lat:"properare", de:"eilen, sich beeilen", lesson:3, drawable:false },
+  { lat:"instruere", de:"anweisen, unterrichten", lesson:3, drawable:false },
+  { lat:"agere", de:"tun, handeln", lesson:3, drawable:false },
+  { lat:"caedere", de:"töten, schlachten", lesson:3, drawable:false },
+  { lat:"iam", de:"schon, gleich, jetzt", lesson:3, drawable:false },
+  { lat:"bene", de:"gut", lesson:3, drawable:false },
+  { lat:"paulo post", de:"ein wenig später", lesson:3, drawable:false },
+
+  // L. 4 – In der Schule
+  { lat:"schola", de:"die Schule", lesson:4, drawable:true },
+  { lat:"magister", de:"der Lehrer", lesson:4, drawable:true },
+  { lat:"tabula", de:"das Wachstäfelchen", lesson:4, drawable:true },
+  { lat:"discipulus", de:"der Schüler", lesson:4, drawable:true },
+  { lat:"discipula", de:"die Schülerin", lesson:4, drawable:true },
+  { lat:"ducere", de:"führen", lesson:4, drawable:false },
+  { lat:"vocare", de:"rufen", lesson:4, drawable:false },
+  { lat:"sedere", de:"sitzen", lesson:4, drawable:false },
+  { lat:"considere", de:"sich hinsetzen", lesson:4, drawable:false },
+  { lat:"habere", de:"haben, halten", lesson:4, drawable:false },
+  { lat:"posse", de:"können", lesson:4, drawable:false },
+  { lat:"discere", de:"lernen", lesson:4, drawable:false },
+  { lat:"scribere", de:"schreiben", lesson:4, drawable:false },
+  { lat:"legere", de:"lesen", lesson:4, drawable:false },
+  { lat:"tacere", de:"schweigen", lesson:4, drawable:false },
+  { lat:"monere", de:"ermahnen, mahnen", lesson:4, drawable:false },
+  { lat:"que", de:"und (enklitisch)", lesson:4, drawable:false },
+  { lat:"atque", de:"und, sowie", lesson:4, drawable:false },
+  { lat:"ita", de:"so", lesson:4, drawable:false },
+  { lat:"postea", de:"danach, später", lesson:4, drawable:false },
+  { lat:"nonne", de:"etwa nicht?, doch wohl!?", lesson:4, drawable:false },
+  { lat:"num", de:"denn?, etwa?", lesson:4, drawable:false },
+
+  // L. 5 – Das Forum Romanum
+  { lat:"forum", de:"das Forum, der Marktplatz", lesson:5, drawable:true },
+  { lat:"monumentum", de:"das Denkmal", lesson:5, drawable:true },
+  { lat:"amicus", de:"der Freund", lesson:5, drawable:true },
+  { lat:"amica", de:"die Freundin", lesson:5, drawable:true },
+  { lat:"nomen", de:"der Name", lesson:5, drawable:false },
+  { lat:"Romanus", de:"der Römer, römisch", lesson:5, drawable:false },
+  { lat:"multi", de:"viele", lesson:5, drawable:false },
+  { lat:"magnus", de:"groß", lesson:5, drawable:false },
+  { lat:"pulcher", de:"schön", lesson:5, drawable:false },
+  { lat:"pauper", de:"arm", lesson:5, drawable:false },
+  { lat:"facere", de:"machen, tun", lesson:5, drawable:false },
+  { lat:"vendere", de:"verkaufen", lesson:5, drawable:false },
+  { lat:"ire", de:"gehen", lesson:5, drawable:false },
+  { lat:"accidere", de:"sich ereignen, geschehen", lesson:5, drawable:false },
+  { lat:"incipere", de:"beginnen, anfangen", lesson:5, drawable:false },
+  { lat:"comparare", de:"vergleichen, besorgen", lesson:5, drawable:false },
+  { lat:"praestare", de:"übertreffen, bieten", lesson:5, drawable:false },
+  { lat:"prope", de:"nahe bei", lesson:5, drawable:false },
+  { lat:"nusquam", de:"nirgends", lesson:5, drawable:false },
+
+  // L. 6 – Im Circus Maximus
+  { lat:"spectator", de:"der Zuschauer", lesson:6, drawable:true },
+  { lat:"gaudium", de:"die Freude", lesson:6, drawable:false },
+  { lat:"agitator", de:"der Wagenlenker", lesson:6, drawable:true },
+  { lat:"tunica", de:"die Tunika", lesson:6, drawable:true },
+  { lat:"signum", de:"das Zeichen", lesson:6, drawable:true },
+  { lat:"imperator", de:"der Kaiser, der Feldherr", lesson:6, drawable:true },
+  { lat:"tuba", de:"die Trompete", lesson:6, drawable:true },
+  { lat:"verbum", de:"das Wort", lesson:6, drawable:false },
+  { lat:"meus", de:"mein(e)", lesson:6, drawable:false },
+  { lat:"tuus", de:"dein(e)", lesson:6, drawable:false },
+  { lat:"noster", de:"unser(e)", lesson:6, drawable:false },
+  { lat:"vester", de:"euer/eure", lesson:6, drawable:false },
+  { lat:"suus", de:"sein(e), ihr(e) (reflexiv)", lesson:6, drawable:false },
+  { lat:"eius", de:"sein(e), ihr(e) (Genitiv)", lesson:6, drawable:false },
+  { lat:"vincere", de:"siegen, besiegen", lesson:6, drawable:false },
+  { lat:"canere", de:"spielen, ertönen", lesson:6, drawable:false },
+  { lat:"dare", de:"geben", lesson:6, drawable:false },
+  { lat:"incitare", de:"antreiben, anfeuern", lesson:6, drawable:false },
+  { lat:"arcere", de:"abwehren, fernhalten", lesson:6, drawable:false },
+  { lat:"surgere", de:"aufstehen, sich erheben", lesson:6, drawable:false },
+  { lat:"praeclarus", de:"berühmt, ausgezeichnet", lesson:6, drawable:false },
+  { lat:"tandem", de:"schließlich, endlich", lesson:6, drawable:false },
+  { lat:"cuncti", de:"alle", lesson:6, drawable:false },
+  { lat:"ceteri", de:"die übrigen", lesson:6, drawable:false },
+  { lat:"non iam", de:"nicht mehr", lesson:6, drawable:false },
+
+  // L. 7 – Badevergnügen für alle!
+  { lat:"thermae", de:"die Thermen", lesson:7, drawable:true },
+  { lat:"toga", de:"die Toga", lesson:7, drawable:true },
+  { lat:"vestis", de:"die Kleidung", lesson:7, drawable:true },
+  { lat:"aqua", de:"das Wasser", lesson:7, drawable:true },
+  { lat:"hora", de:"die Stunde", lesson:7, drawable:false },
+  { lat:"silentium", de:"die Stille, das Schweigen", lesson:7, drawable:false },
+  { lat:"vox", de:"die Stimme", lesson:7, drawable:false },
+  { lat:"cum", de:"mit, zusammen mit (+ Abl.)", lesson:7, drawable:false },
+  { lat:"in", de:"in, an, auf, bei (+ Abl.)", lesson:7, drawable:false },
+  { lat:"e / ex", de:"aus ... heraus, von (+ Abl.)", lesson:7, drawable:false },
+  { lat:"deponere", de:"ablegen", lesson:7, drawable:false },
+  { lat:"cogitare", de:"denken, nachdenken", lesson:7, drawable:false },
+  { lat:"primum", de:"zunächst, zuerst", lesson:7, drawable:false },
+  { lat:"saepe", de:"oft", lesson:7, drawable:false },
+  { lat:"septimus", de:"der/die/das siebte", lesson:7, drawable:false },
+  { lat:"iucundus", de:"erfreulich, angenehm", lesson:7, drawable:false },
+  { lat:"pauci", de:"wenige", lesson:7, drawable:false },
+  { lat:"nihil", de:"nichts", lesson:7, drawable:false },
+  { lat:"at", de:"aber", lesson:7, drawable:false },
+];
+
+// ═══════════════════════════════════════════════════════
+// OUTBURST CATEGORIES
+// ═══════════════════════════════════════════════════════
+const OUTBURST_CATS = [
+  { cat:"Verben der Bewegung", answers:["ire","properare","incipere","surgere","intrat","ducere","agere","caedere"] },
+  { cat:"Wörter für Personen in der Familie", answers:["pater","mater","filius","filia","uxor","vir","dominus","domina"] },
+  { cat:"Tiere (lat. Wörter)", answers:["equus","canis","bos","asinus","leo","lupus","ovis","gallus"] },
+  { cat:"Dinge in der Schule (lat.)", answers:["schola","magister","tabula","discipulus","discipula","stilus","liber","sella"] },
+  { cat:"Adverbien aus L. 1–7", answers:["hodie","subito","nunc","ibi","iam","bene","saepe","postea"] },
+  { cat:"Verben des Sprechens/Wahrnehmens", answers:["rogat","audit","videt","vocare","tacere","ridet","cogitare","monere"] },
+  { cat:"Adjektive aus L. 1–7", answers:["magnus","pulcher","pauper","praeclarus","iucundus","Romanus","cuncti","ceteri"] },
+  { cat:"Dinge im Circus Maximus", answers:["spectator","agitator","tunica","signum","tuba","gaudium","verbum","imperator"] },
+  { cat:"Wörter im Bad / Thermae", answers:["thermae","toga","vestis","aqua","hora","silentium","vox","primum"] },
+  { cat:"Verben, die in L. 4 neu eingeführt werden", answers:["ducere","vocare","sedere","habere","scribere","legere","tacere","monere"] },
+  { cat:"Possessivpronomen (lat.)", answers:["meus","tuus","noster","vester","suus","eius","mea","tua"] },
+  { cat:"Konjunktionen aus L. 1–7", answers:["sed","nam","etiam","que","atque","at","nunc","tum"] },
+];
+
+// ═══════════════════════════════════════════════════════
+// TABU CARDS
+// ═══════════════════════════════════════════════════════
+const TABU_CARDS = [
+  { main:"pater", tabu:["Vater","Familie","Mann","dominus","mater"] },
+  { main:"mater", tabu:["Mutter","Frau","familia","filia","pater"] },
+  { main:"servus", tabu:["Sklave","arbeiten","ancilla","dominus","Herr"] },
+  { main:"familia", tabu:["Familie","Hausgemeinschaft","pater","mater","Haus"] },
+  { main:"schola", tabu:["Schule","lernen","magister","discipulus","Unterricht"] },
+  { main:"magister", tabu:["Lehrer","Schule","schola","führen","unterrichten"] },
+  { main:"tabula", tabu:["Tafel","schreiben","Wachs","scribere","Schule"] },
+  { main:"equus", tabu:["Pferd","Tier","reiten","villa","canis"] },
+  { main:"cena", tabu:["Essen","Mahlzeit","Abendessen","Tisch","parare"] },
+  { main:"forum", tabu:["Markt","Platz","Römer","Handel","Stadt"] },
+  { main:"thermae", tabu:["Bad","Thermen","Römer","Wasser","aqua"] },
+  { main:"imperator", tabu:["Kaiser","Herrscher","Feldherr","Römer","Befehl"] },
+  { main:"gaudium", tabu:["Freude","froh","lachen","Fest","ridet"] },
+  { main:"spectator", tabu:["Zuschauer","sehen","Circus","videt","beobachten"] },
+  { main:"agitator", tabu:["Wagenlenker","Circus","Pferd","Rennen","fahren"] },
+  { main:"amicus", tabu:["Freund","Freundschaft","amica","kumpel","zusammen"] },
+  { main:"tuba", tabu:["Trompete","Instrument","Musik","blasen","canere"] },
+  { main:"toga", tabu:["Toga","Kleidung","Römer","vestis","tragen"] },
+  { main:"aqua", tabu:["Wasser","thermae","trinken","Fluss","nass"] },
+  { main:"vincere", tabu:["siegen","Sieg","besiegen","gewinnen","Circus"] },
+  { main:"scribere", tabu:["schreiben","Stift","tabula","Buchstaben","legere"] },
+  { main:"legere", tabu:["lesen","Buch","scribere","Buchstaben","verstehen"] },
+  { main:"dominus", tabu:["Herr","Hausherr","Sklave","servus","domina"] },
+  { main:"vox", tabu:["Stimme","sprechen","Laut","hören","singen"] },
+  { main:"verbum", tabu:["Wort","Sprache","Satz","sagen","Verb"] },
+];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+const state = {
+  teams: ["Team 1","Team 2"],
+  scores: { panto:{}, maler:{}, out:{}, tabu:{} },
+  timers: { panto:null, maler:null, out:null, tabu:null },
+  timerSecs: { panto:60, maler:90, out:60, tabu:60 },
+  timerRunning: { panto:false, maler:false, out:false, tabu:false },
+  activeTeam: { panto:0, maler:0, out:0, tabu:0 },
+  quizCorrect:0, quizWrong:0,
+  quizDir:'lat',
+  quizLessons: new Set([1,2,3,4,5,6,7]),
+  pantoLessons: new Set([1,2,3,4,5,6,7]),
+  malerLessons: new Set([1,2,3,4,5,6,7]),
+  cnReveal: false,
+  cnBoard: [],
+  impScores: {},
+  currentTabuIdx: -1,
+  currentOutIdx: -1,
+};
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+function init() {
+  initTeams();
+  initQuizFilter();
+  initLessonFilter('panto');
+  initLessonFilter('maler');
+  nextQuiz();
+  newTabu();
+  newOutburst();
+  newCodenames();
+  updateTimerDisplay('panto');
+  updateTimerDisplay('maler');
+  updateTimerDisplay('out');
+  updateTimerDisplay('tabu');
+  initCanvas();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function rnd(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+
+// ═══════════════════════════════════════════════════════
+// TEAMS
+// ═══════════════════════════════════════════════════════
+function initTeams() {
+  ['panto','maler','out','tabu'].forEach(g => {
+    state.scores[g] = {};
+    state.teams.forEach(t => state.scores[g][t] = 0);
+    renderTeams(g);
+  });
+  state.impScores = {};
+  state.teams.forEach(t => state.impScores[t] = 0);
+}
+
+function renderTeams(game) {
+  const container = document.getElementById(game+'Teams');
+  if (!container) return;
+  container.innerHTML = '';
+  state.teams.forEach(team => {
+    const box = document.createElement('div');
+    box.className = 'team-box';
+    box.innerHTML = `<div class="team-name">${team}</div>
+      <div class="team-score" id="score-${game}-${team}">${state.scores[game][team]||0}</div>
+      <div class="score-btns">
+        <button class="score-btn minus" onclick="adjustScore('${game}','${team}',-1)">−</button>
+        <button class="score-btn plus" onclick="adjustScore('${game}','${team}',1)">+</button>
+      </div>`;
+    container.appendChild(box);
+  });
+  updateActiveTeam(game);
+}
+
+function adjustScore(game, team, delta) {
+  state.scores[game][team] = Math.max(0, (state.scores[game][team]||0)+delta);
+  const el = document.getElementById(`score-${game}-${team}`);
+  if (el) el.textContent = state.scores[game][team];
+}
+
+function resetScores(game) {
+  state.teams.forEach(t => { state.scores[game][t]=0; });
+  renderTeams(game);
+}
+
+function scorePoint(game, pts) {
+  const team = state.teams[state.activeTeam[game]||0];
+  if (pts>0) adjustScore(game, team, pts);
+  // Advance active team
+  state.activeTeam[game] = ((state.activeTeam[game]||0)+1) % state.teams.length;
+  updateActiveTeam(game);
+  if (game==='panto'||game==='maler') drawCard(game, false);
+  if (game==='tabu') newTabu();
+}
+
+function updateActiveTeam(game) {
+  const el = document.getElementById(game+'ActiveTeam');
+  if (el) el.textContent = state.teams[state.activeTeam[game]||0] || '–';
+}
+
+// ═══════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════
+function setTimer(game, secs, btn) {
+  if (state.timerRunning[game]) return;
+  state.timerSecs[game] = secs;
+  updateTimerDisplay(game);
+  document.querySelectorAll(`#${game} .timer-preset`).forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function updateTimerDisplay(game) {
+  const el = document.getElementById(game+'Timer');
+  if (!el) return;
+  const s = state.timerSecs[game];
+  const m = Math.floor(s/60), sec = s%60;
+  el.textContent = m+':'+(sec<10?'0':'')+sec;
+  el.className = 'timer-display' + (s<=10&&state.timerRunning[game]?' danger':state.timerRunning[game]?' running':'');
+}
+
+function toggleTimer(game) {
+  if (state.timerRunning[game]) {
+    clearInterval(state.timers[game]);
+    state.timerRunning[game] = false;
+    document.getElementById(game+'TimerBtn').textContent = '▶ Start';
+    updateTimerDisplay(game);
+  } else {
+    state.timerRunning[game] = true;
+    document.getElementById(game+'TimerBtn').textContent = '⏹ Stop';
+    updateTimerDisplay(game);
+    state.timers[game] = setInterval(() => {
+      if (state.timerSecs[game] <= 0) {
+        clearInterval(state.timers[game]);
+        state.timerRunning[game] = false;
+        document.getElementById(game+'TimerBtn').textContent = '▶ Start';
+        try { new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAA...').play(); } catch(e){}
+        updateTimerDisplay(game);
+        return;
+      }
+      state.timerSecs[game]--;
+      updateTimerDisplay(game);
+    }, 1000);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// LESSON FILTERS
+// ═══════════════════════════════════════════════════════
+function initLessonFilter(game) {
+  const container = document.getElementById(game+'Filter');
+  if (!container) return;
+  container.innerHTML = '<span style="font-size:13px;font-weight:600;color:var(--muted);align-self:center;">L.:</span>';
+  [1,2,3,4,5,6,7].forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn active';
+    btn.textContent = 'L. '+l;
+    btn.onclick = () => {
+      const key = game+'Lessons';
+      if (state[key].has(l)) {
+        if (state[key].size>1) { state[key].delete(l); btn.classList.remove('active'); }
+      } else {
+        state[key].add(l); btn.classList.add('active');
+      }
+    };
+    container.appendChild(btn);
+  });
+}
+
+function initQuizFilter() {
+  const container = document.getElementById('quizLessonFilter');
+  [1,2,3,4,5,6,7].forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn active';
+    btn.textContent = 'L. '+l;
+    btn.onclick = () => {
+      if (state.quizLessons.has(l)) {
+        if (state.quizLessons.size>1) { state.quizLessons.delete(l); btn.classList.remove('active'); }
+      } else {
+        state.quizLessons.add(l); btn.classList.add('active');
+      }
+      nextQuiz();
+    };
+    container.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════
+let currentQuizWord = null;
+function setDir(dir) {
+  state.quizDir = dir;
+  document.getElementById('dirLat').classList.toggle('active', dir==='lat');
+  document.getElementById('dirDe').classList.toggle('active', dir==='de');
+  nextQuiz();
+}
+
+function nextQuiz() {
+  const pool = VOCAB.filter(v => state.quizLessons.has(v.lesson));
+  if (pool.length < 4) return;
+  currentQuizWord = rnd(pool);
+  const qEl = document.getElementById('quizQ');
+  const isLat = state.quizDir === 'lat';
+  qEl.textContent = isLat ? currentQuizWord.lat : currentQuizWord.de;
+
+  // 4 options: 1 correct + 3 random others
+  const others = shuffle(pool.filter(v=>v!==currentQuizWord)).slice(0,3);
+  const opts = shuffle([currentQuizWord,...others]);
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = '';
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = isLat ? opt.de : opt.lat;
+    btn.onclick = () => checkQuiz(opt === currentQuizWord, btn, opts, isLat);
+    optsEl.appendChild(btn);
+  });
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+}
+
+function checkQuiz(correct, btn, opts, isLat) {
+  document.querySelectorAll('.quiz-opt').forEach(b => b.onclick = null);
+  const fb = document.getElementById('quizFeedback');
+  if (correct) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ Richtig!';
+    fb.className = 'quiz-feedback ok';
+    state.quizCorrect++;
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    document.querySelectorAll('.quiz-opt').forEach((b,i) => {
+      if (b.textContent === (isLat ? currentQuizWord.de : currentQuizWord.lat)) b.classList.add('correct');
+    });
+    fb.textContent = '❌ Falsch! Richtig: ' + (isLat ? currentQuizWord.de : currentQuizWord.lat);
+    fb.className = 'quiz-feedback bad';
+    state.quizWrong++;
+  }
+  state.quizTotal = (state.quizTotal||0)+1;
+  document.getElementById('qCorrect').textContent = state.quizCorrect;
+  document.getElementById('qWrong').textContent = state.quizWrong;
+  document.getElementById('qTotal').textContent = state.quizCorrect + state.quizWrong;
+  setTimeout(nextQuiz, 1500);
+}
+
+function resetQuiz() {
+  state.quizCorrect=0; state.quizWrong=0;
+  document.getElementById('qCorrect').textContent='0';
+  document.getElementById('qWrong').textContent='0';
+  document.getElementById('qTotal').textContent='0';
+  nextQuiz();
+}
+
+// ═══════════════════════════════════════════════════════
+// CARD GENERATOR (Pantomime / Maler)
+// ═══════════════════════════════════════════════════════
+function drawCard(game, drawable) {
+  const key = game+'Lessons';
+  let pool = VOCAB.filter(v => state[key].has(v.lesson));
+  if (drawable) pool = pool.filter(v => v.drawable);
+  if (!pool.length) pool = VOCAB.filter(v => state[key].has(v.lesson));
+  const word = rnd(pool);
+  const card = document.getElementById(game+'Card');
+  card.innerHTML = `
+    <div class="card-latin">${word.lat}</div>
+    <div class="card-de">${word.de}</div>
+    <div class="card-lesson">L. ${word.lesson}</div>`;
+  if (game==='maler') clearCanvas();
+}
+
+// ═══════════════════════════════════════════════════════
+// OUTBURST
+// ═══════════════════════════════════════════════════════
+let obFoundBits = [];
+function newOutburst() {
+  const idx = Math.floor(Math.random()*OUTBURST_CATS.length);
+  state.currentOutIdx = idx;
+  const cat = OUTBURST_CATS[idx];
+  document.getElementById('obCategory').textContent = cat.cat;
+  obFoundBits = new Array(cat.answers.length).fill(false);
+  renderObAnswers();
+}
+
+function renderObAnswers() {
+  const cat = OUTBURST_CATS[state.currentOutIdx];
+  const container = document.getElementById('obAnswers');
+  container.innerHTML = '';
+  cat.answers.forEach((ans, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'ob-answer' + (obFoundBits[i] ? ' found' : '');
+    btn.textContent = obFoundBits[i] ? ans : '?';
+    btn.onclick = () => { obFoundBits[i] = !obFoundBits[i]; renderObAnswers(); };
+    container.appendChild(btn);
+  });
+  document.getElementById('obCount').textContent = getObHits()+' / '+cat.answers.length+' Treffer';
+}
+
+function getObHits() { return obFoundBits.filter(Boolean).length; }
+function resetObAnswers() { obFoundBits = new Array(OUTBURST_CATS[state.currentOutIdx].answers.length).fill(false); renderObAnswers(); }
+
+// ═══════════════════════════════════════════════════════
+// TABU
+// ═══════════════════════════════════════════════════════
+function newTabu() {
+  const cards = shuffle(TABU_CARDS);
+  let idx = Math.floor(Math.random()*TABU_CARDS.length);
+  if (idx === state.currentTabuIdx) idx = (idx+1)%TABU_CARDS.length;
+  state.currentTabuIdx = idx;
+  const card = TABU_CARDS[idx];
+  document.getElementById('tabuMain').textContent = card.main;
+  const wordsEl = document.getElementById('tabuWords');
+  wordsEl.innerHTML = '';
+  card.tabu.forEach(w => {
+    const div = document.createElement('div');
+    div.className = 'tabu-word';
+    div.textContent = w;
+    wordsEl.appendChild(div);
+  });
+  updateActiveTeam('tabu');
+}
+
+// ═══════════════════════════════════════════════════════
+// CODENAMES
+// ═══════════════════════════════════════════════════════
+function newCodenames() {
+  state.cnReveal = false;
+  document.getElementById('cnRevealBtn').textContent = '👁️ Rollen anzeigen (Spielleiter)';
+  const pool = shuffle(VOCAB).slice(0,25);
+  const roles = shuffle([
+    ...Array(9).fill('red'), ...Array(8).fill('blue'),
+    ...Array(7).fill('neutral'), 'black'
+  ]);
+  state.cnBoard = pool.map((w,i) => ({ word:w, role:roles[i], revealed:false }));
+  renderCodenames();
+}
+
+function renderCodenames() {
+  const grid = document.getElementById('cnGrid');
+  grid.innerHTML = '';
+  let redLeft=0, redTotal=0, blueLeft=0, blueTotal=0;
+  state.cnBoard.forEach((cell,i) => {
+    if (cell.role==='red') { redTotal++; if(!cell.revealed) redLeft++; }
+    if (cell.role==='blue') { blueTotal++; if(!cell.revealed) blueLeft++; }
+    const div = document.createElement('div');
+    div.className = 'cn-cell';
+    if (state.cnReveal) div.classList.add(cell.role);
+    if (cell.revealed) { div.classList.add('revealed'); div.classList.add(cell.role); }
+    div.textContent = cell.word.lat;
+    div.title = cell.word.de;
+    div.onclick = () => {
+      if (!cell.revealed) { cell.revealed = true; renderCodenames(); }
+    };
+    grid.appendChild(div);
+  });
+  document.getElementById('cnRedLeft').textContent = redLeft;
+  document.getElementById('cnRedTotal').textContent = redTotal;
+  document.getElementById('cnBlueLeft').textContent = blueLeft;
+  document.getElementById('cnBlueTotal').textContent = blueTotal;
+}
+
+function toggleCnReveal() {
+  state.cnReveal = !state.cnReveal;
+  document.getElementById('cnRevealBtn').textContent = state.cnReveal ? '🙈 Rollen verbergen' : '👁️ Rollen anzeigen (Spielleiter)';
+  renderCodenames();
+}
+
+// ═══════════════════════════════════════════════════════
+// IMPOSTOR
+// ═══════════════════════════════════════════════════════
+let impRound = null;
+function addImpPlayer() {
+  const container = document.getElementById('impPlayers');
+  const n = container.querySelectorAll('.imp-player-row').length+1;
+  const row = document.createElement('div');
+  row.className = 'imp-player-row';
+  row.innerHTML = `<input class="imp-input" placeholder="Spieler ${n}" value="Spieler ${n}">
+    <button class="btn btn-ghost" style="padding:6px 10px" onclick="removeImpPlayer(this)">✕</button>`;
+  container.appendChild(row);
+}
+function removeImpPlayer(btn) {
+  const rows = document.querySelectorAll('.imp-player-row');
+  if (rows.length > 3) btn.closest('.imp-player-row').remove();
+}
+
+function startImpostor() {
+  const names = [...document.querySelectorAll('#impPlayers .imp-input')].map(i=>i.value||i.placeholder);
+  if (names.length < 3) { alert('Mindestens 3 Spieler nötig!'); return; }
+  const lessonFilter = document.getElementById('impLesson').value;
+  let pool = VOCAB;
+  if (lessonFilter !== 'all') pool = VOCAB.filter(v=>v.lesson===parseInt(lessonFilter));
+  const word = rnd(pool);
+  const impIdx = Math.floor(Math.random()*names.length);
+  const mode = document.getElementById('impMode').value;
+
+  impRound = { names, word, impIdx, mode, revealed: new Array(names.length).fill(false) };
+
+  const cardsEl = document.getElementById('impCards');
+  cardsEl.innerHTML = '';
+  names.forEach((name,i) => {
+    const card = document.createElement('div');
+    card.className = 'imp-card';
+    card.dataset.idx = i;
+    card.innerHTML = `<div class="imp-name">${name}</div><div class="imp-tap">Antippen zum Aufdecken</div>`;
+    card.onclick = () => revealImpCard(i);
+    cardsEl.appendChild(card);
+  });
+
+  document.getElementById('impRevealArea').style.display = 'none';
+  document.getElementById('impScoreArea').style.display = 'none';
+}
+
+function revealImpCard(i) {
+  if (!impRound) return;
+  const card = document.querySelector(`.imp-card[data-idx="${i}"]`);
+  if (impRound.revealed[i]) {
+    // Hide again
+    impRound.revealed[i] = false;
+    card.className = 'imp-card';
+    card.innerHTML = `<div class="imp-name">${impRound.names[i]}</div><div class="imp-tap">Antippen zum Aufdecken</div>`;
+    return;
+  }
+  impRound.revealed[i] = true;
+  const isImp = i === impRound.impIdx;
+  card.className = 'imp-card ' + (isImp ? 'imp-revealed' : 'revealed');
+  let wordShown = isImp
+    ? (impRound.mode === 'none' ? '???' : impRound.word.de)
+    : impRound.word.lat;
+  card.innerHTML = `
+    <div class="imp-name">${impRound.names[i]}</div>
+    <div class="imp-word">${wordShown}</div>
+    <div class="imp-sublabel">${isImp ? (impRound.mode==='none'?'(kein Wort)':'(Deutsch)') : '(Latein)'}</div>`;
+
+  // Check if all revealed
+  if (impRound.revealed.every(Boolean)) {
+    const ra = document.getElementById('impRevealArea');
+    ra.style.display = 'block';
+    ra.innerHTML = `<strong>Das lateinische Wort war:</strong> <span style="color:var(--accent);font-weight:900;font-size:18px">${impRound.word.lat}</span> = „${impRound.word.de}" (L. ${impRound.word.lesson})<br>
+    <strong>Impostor war:</strong> ${impRound.names[impRound.impIdx]}`;
+    renderImpScores();
+    document.getElementById('impScoreArea').style.display = 'block';
+  }
+}
+
+function renderImpScores() {
+  const container = document.getElementById('impScores');
+  container.innerHTML = '';
+  impRound.names.forEach(name => {
+    if (!state.impScores[name]) state.impScores[name] = 0;
+    const box = document.createElement('div');
+    box.className = 'team-box';
+    box.innerHTML = `<div class="team-name">${name}</div>
+      <div class="team-score" id="impscore-${name}">${state.impScores[name]}</div>
+      <div class="score-btns">
+        <button class="score-btn minus" onclick="adjImpScore('${name}',-1)">−</button>
+        <button class="score-btn plus" onclick="adjImpScore('${name}',1)">+</button>
+      </div>`;
+    container.appendChild(box);
+  });
+}
+function adjImpScore(name, delta) {
+  state.impScores[name] = Math.max(0, (state.impScores[name]||0)+delta);
+  const el = document.getElementById('impscore-'+name);
+  if (el) el.textContent = state.impScores[name];
+}
+function resetImpScores() { state.impScores={}; renderImpScores(); }
+
+// ═══════════════════════════════════════════════════════
+// CANVAS (Montagsmaler)
+// ═══════════════════════════════════════════════════════
+let drawing=false, drawColor='#1a1a1a', drawTool='pen';
+function initCanvas() {
+  const canvas = document.getElementById('drawCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const imgData = ctx.getImageData(0,0,canvas.width,canvas.height);
+    canvas.width = rect.width;
+    canvas.height = 350;
+    ctx.putImageData(imgData,0,0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function pos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+  }
+
+  function startDraw(e) {
+    drawing = true;
+    const p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    e.preventDefault();
+  }
+  function doDraw(e) {
+    if (!drawing) return;
+    const p = pos(e);
+    const size = parseInt(document.getElementById('drawSize').value)||4;
+    if (drawTool==='eraser') {
+      ctx.globalCompositeOperation='destination-out';
+      ctx.lineWidth = size*3;
+    } else {
+      ctx.globalCompositeOperation='source-over';
+      ctx.strokeStyle = drawColor;
+      ctx.lineWidth = size;
+    }
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    e.preventDefault();
+  }
+  function stopDraw() { drawing=false; }
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', doDraw);
+  canvas.addEventListener('mouseup', stopDraw);
+  canvas.addEventListener('touchstart', startDraw, {passive:false});
+  canvas.addEventListener('touchmove', doDraw, {passive:false});
+  canvas.addEventListener('touchend', stopDraw);
+}
+
+function setDrawColor(c, btn) {
+  drawColor = c; drawTool='pen';
+  document.querySelectorAll('.color-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('drawPen').style.fontWeight='700';
+  document.getElementById('drawEraser').style.fontWeight='normal';
+}
+function setDrawTool(t) {
+  drawTool=t;
+  document.getElementById('drawPen').style.fontWeight = t==='pen'?'700':'normal';
+  document.getElementById('drawEraser').style.fontWeight = t==='eraser'?'700':'normal';
+}
+function clearCanvas() {
+  const c=document.getElementById('drawCanvas');
+  if (c) c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+
+// ═══════════════════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
